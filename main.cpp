@@ -126,16 +126,6 @@ void Aaron_shoots2(bool & B_alive, bool & C_alive) {
 
 }
 
-void run_sim1(bool & A_alive, bool & B_alive, bool & C_alive) {
-    while (at_least_two_alive(A_alive, B_alive, C_alive)) {
-        Aaron_shoots1(B_alive, C_alive);
-        Bob_shoots(A_alive,C_alive);
-        Charlie_shoots(B_alive,C_alive);
-    }
-
-
-}
-
 int run_sim1(bool & A_alive, bool & B_alive, bool & C_alive) {
     while (at_least_two_alive(A_alive, B_alive, C_alive)) {
         if (A_alive) {
@@ -213,6 +203,232 @@ void compare_strategies(int a1, int a2) {
 
 
 
+void test_at_least_two_alive(void) {
+    cout << "Unit Testing 1: Function - at_least_two_alive()\n";
+
+    cout << "\tCase 1: Aaron alive, Bob alive, Charlie alive\n";
+    assert(true == at_least_two_alive(true, true, true));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 2: Aaron dead, Bob alive, Charlie alive\n";
+    assert(true == at_least_two_alive(false, true, true));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 3: Aaron alive, Bob dead, Charlie alive\n";
+    assert(true == at_least_two_alive(true, false, true));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 4: Aaron alive, Bob alive, Charlie dead\n";
+    assert(true == at_least_two_alive(true, true, false));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 5: Aaron dead, Bob dead, Charlie alive\n";
+    assert(false == at_least_two_alive(false, false, true));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 6: Aaron dead, Bob alive, Charlie dead\n";
+    assert(false == at_least_two_alive(false, true, false));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 7: Aaron alive, Bob dead, Charlie dead\n";
+    assert(false == at_least_two_alive(true, false, false));
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 8: Aaron dead, Bob dead, Charlie dead\n";
+    assert(false == at_least_two_alive(false, false, false));
+    cout << "\tCase passed ...\n\n";
+}
+
+void test_Aaron_shoots1(void) {
+    cout << "Unit Testing 2: Function - Aaron_shoots1(Bob_alive, Charlie_alive)\n";
+    int kills;
+
+    cout << "\tCase 1: Bob alive, Charlie alive\n";
+    cout << "\t\tAaron is shooting at Charlie\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool B_alive = true;
+        bool C_alive = true;
+        Aaron_shoots1(B_alive, C_alive);
+        assert(B_alive == true);
+        if (!C_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tAaron's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 2: Bob dead, Charlie alive\n";
+    cout << "\t\tAaron is shooting at Charlie\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool B_alive = false;
+        bool C_alive = true;
+        Aaron_shoots1(B_alive, C_alive);
+        assert(B_alive == false);
+        if (!C_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tAaron's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 3: Bob alive, Charlie dead\n";
+    cout << "\t\tAaron is shooting at Bob\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool B_alive = true;
+        bool C_alive = false;
+        Aaron_shoots1(B_alive, C_alive);
+        assert(C_alive == false);
+        if (!B_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tAaron's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n\n";
+}
+
+void test_Bob_shoots(void) {
+    cout << "Unit Testing 3: Function - Bob_shoots(Aaron_alive, Charlie_alive)\n";
+    int kills;
+
+    cout << "\tCase 1: Aaron alive, Charlie alive\n";
+    cout << "\t\tBob is shooting at Charlie\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool A_alive = true;
+        bool C_alive = true;
+        Bob_shoots(A_alive, C_alive);
+        assert(A_alive == true);
+        if (!C_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tBob's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 2: Aaron dead, Charlie alive\n";
+    cout << "\t\tBob is shooting at Charlie\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool A_alive = false;
+        bool C_alive = true;
+        Bob_shoots(A_alive, C_alive);
+        assert(A_alive == false);
+        if (!C_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tBob's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 3: Aaron alive, Charlie dead\n";
+    cout << "\t\tBob is shooting at Aaron\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool A_alive = true;
+        bool C_alive = false;
+        Bob_shoots(A_alive, C_alive);
+        assert(C_alive == false);
+        if (!A_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tBob's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n\n";
+}
+
+void test_Charlie_shoots(void) {
+    cout << "Unit Testing 4: Function - Charlie_shoots(Bob_alive, Aaron_alive)\n";
+
+    cout << "\tCase 1: Aaron alive, Bob alive\n";
+    cout << "\t\tCharlie is shooting at Bob\n";
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool A_alive = true;
+        bool B_alive = true;
+        Charlie_shoots(B_alive, A_alive);
+        assert(B_alive == false);
+        assert(A_alive == true);
+    }
+    cout << "\t\tBob is dead.\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 2: Aaron dead, Bob alive\n";
+    cout << "\t\tCharlie is shooting at Bob\n";
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool A_alive = false;
+        bool B_alive = true;
+        Charlie_shoots(B_alive, A_alive);
+        assert(B_alive == false);
+        assert(A_alive == false);
+    }
+    cout << "\t\tBob is dead.\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 3: Aaron alive, Bob dead\n";
+    cout << "\t\tCharlie is shooting at Aaron\n";
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool A_alive = true;
+        bool B_alive = false;
+        Charlie_shoots(B_alive, A_alive);
+        assert(A_alive == false);
+        assert(B_alive == false);
+    }
+    cout << "\t\tAaron is dead.\n";
+    cout << "\tCase passed ...\n\n";
+}
+
+void test_Aaron_shoots2(void) {
+    cout << "Unit Testing 5: Function - Aaron_shoots2(Bob_alive, Charlie_alive)\n";
+    int kills;
+
+    cout << "\tCase 1: Bob alive, Charlie alive\n";
+    cout << "\t\tAaron intentionally misses his first shot\n";
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool B_alive = true;
+        bool C_alive = true;
+        first_turn = true;
+        Aaron_shoots2(B_alive, C_alive);
+        assert(B_alive == true);
+        assert(C_alive == true);
+    }
+    cout << "\t\tBoth Bob and Charlie are alive.\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 2: Bob dead, Charlie alive\n";
+    cout << "\t\tAaron is shooting at Charlie\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool B_alive = false;
+        bool C_alive = true;
+        first_turn = false;
+        Aaron_shoots2(B_alive, C_alive);
+        assert(B_alive == false);
+        if (!C_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tAaron's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n";
+
+    cout << "\tCase 3: Bob alive, Charlie dead\n";
+    cout << "\t\tAaron is shooting at Bob\n";
+    kills = 0;
+    for (int i = 0; i < NUM_RUNS; i++) {
+        bool B_alive = true;
+        bool C_alive = false;
+        first_turn = false;
+        Aaron_shoots2(B_alive, C_alive);
+        assert(C_alive == false);
+        if (!B_alive) {
+            kills++;
+        }
+    }
+    cout << "\t\tAaron's hit rate is: " << 100.0 * kills / NUM_RUNS << "%\n";
+    cout << "\tCase passed ...\n\n";
+}
+
 int main() {
     srand(time(0));
     cout << fixed << setprecision(2);
@@ -279,6 +495,4 @@ int main() {
 
 
     return 0;
-}
-
 }
